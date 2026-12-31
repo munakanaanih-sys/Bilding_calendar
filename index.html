@@ -78,6 +78,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 ol.how{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:4px;font-size:.9rem}
 .preview{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);display:flex;flex-direction:column;gap:8px;min-width:0}
 .preview .label{color:var(--muted)}
+.btn.gold{background:#e2b44f;border-color:#e2b44f;color:#1b1404}a.btn{text-decoration:none;display:inline-block}
+.btn.wa{background:#1f7a4d;border-color:#1f7a4d;color:#fff}.btn.big{font-size:1.05rem;padding:12px 22px}
+.result.ready{border:2px solid var(--ok)}.result.ready>b{font-size:1.05rem;color:var(--ok)}
+.adv summary{cursor:pointer;font-weight:600}.adv:not([open]){padding-block:12px}.adv[open] summary{margin-bottom:14px}.adv>*+*{margin-top:14px!important}
 .frame{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel);height:720px;max-height:80vh}
 .frame iframe{width:100%;height:100%;border:0;display:block}
 .frame .empty{height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted);padding:24px;text-align:center}
@@ -117,38 +121,65 @@ html[dir="ltr"] textarea,html[dir="ltr"] .ltr{text-align:left}
   <div class="grid">
     <div class="steps">
       <section class="step">
-        <h2><span class="num">1</span><span data-t="s1"></span></h2>
-        <div class="row">
-          <div class="field">
-            <label for="school" data-t="school"></label>
-            <input type="text" id="school" value="" autocomplete="off">
-            <span class="hint" data-t="schoolHint"></span>
-          </div>
-          <div class="field">
-            <label for="year" data-t="year"></label>
-            <select id="year">
-              <option value="2025">2025-2026</option>
-              <option value="2026" selected>2026-2027</option>
-              <option value="2027">2027-2028</option>
-              <option value="2028">2028-2029</option>
-            </select>
-          </div>
+        <h2><span class="num">1</span><span data-t="a1"></span></h2>
+        <div class="actions"><a class="btn gold" id="tplLink" target="_blank" rel="noopener" data-t="aCopy"></a><span class="hint" data-t="aPc"></span></div>
+        <ol class="how"><li data-h="a11"></li><li data-h="a12"></li><li data-h="a13"></li></ol>
+        <p class="hint" style="margin:0"><span data-t="aAlt"></span> <a id="tplFile" download data-t="aFile"></a></p>
+        <p class="hint" data-t="aPriv" style="margin:0"></p>
+      </section>
+
+      <section class="step">
+        <h2><span class="num">2</span><span data-t="s1"></span></h2>
+        <div class="field">
+          <label for="school" data-t="school"></label>
+          <input type="text" id="school" value="" maxlength="100" autocomplete="off">
+          <span class="hint" data-t="schoolHint"></span>
         </div>
         <div class="row">
-          <div class="field">
-            <label for="slug" data-t="slug"></label>
-            <input type="text" id="slug" class="ltr" dir="ltr" value="" placeholder="my-school" autocomplete="off" spellcheck="false">
-            <span class="hint" data-t="slugHint"></span>
-          </div>
+          <div class="field"><label for="year" data-t="year"></label><select id="year"></select></div>
           <div class="field">
             <label for="calLang" data-t="calLang"></label>
             <select id="calLang">
-              <option value="he" lang="he">עברית</option>
               <option value="ar" lang="ar">العربية</option>
+              <option value="he" lang="he">עברית</option>
               <option value="en" lang="en">English</option>
             </select>
-            <span class="hint" data-t="calLangHint"></span>
           </div>
+        </div>
+      </section>
+
+      <section class="step">
+        <h2><span class="num">3</span><span data-t="b3"></span></h2>
+        <div class="field">
+          <label for="links" data-t="links"></label>
+          <textarea id="links" dir="ltr" spellcheck="false" placeholder="https://docs.google.com/spreadsheets/d/..."></textarea>
+          <span class="hint" data-t="linksHint"></span>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn big" id="read" data-t="read"></button>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div class="result ready" id="ready" hidden>
+          <b data-t="rTitle"></b>
+          <span class="link" id="easyLink"></span>
+          <div class="actions">
+            <button type="button" class="btn" id="easyCopy" data-t="copy"></button>
+            <a class="btn wa" id="easyWa" target="_blank" rel="noopener" data-t="rWa"></a>
+            <a class="btn ghost" id="easyOpen" target="_blank" rel="noopener" data-t="rOpen"></a>
+            <span class="hint" id="easyCopied" role="status"></span>
+          </div>
+          <span class="hint" data-t="rKeep"></span>
+        </div>
+      </section>
+
+      <details class="step adv">
+        <summary data-t="adv"></summary>
+        <p class="hint" data-t="advHint" style="margin:0"></p>
+        <div class="field">
+          <label for="xlsx" data-t="xlsx"></label>
+          <input type="file" id="xlsx" accept=".xlsx,.xls,.csv">
+          <span class="hint" data-t="xlsxHint"></span>
         </div>
         <div class="field">
           <span class="label" data-t="logo"></span>
@@ -161,33 +192,11 @@ html[dir="ltr"] textarea,html[dir="ltr"] .ltr{text-align:left}
             </div>
           </div>
         </div>
-      </section>
-
-      <section class="step">
-        <h2><span class="num">2</span><span data-t="s2"></span></h2>
-        <div class="seg" role="radiogroup" id="modeGroup">
-          <label><input type="radio" name="mode" id="modeGoogle" value="google" checked><b data-t="gTitle"></b><span data-t="gSub"></span></label>
-          <label><input type="radio" name="mode" id="modeExcel" value="excel"><b data-t="xTitle"></b><span data-t="xSub"></span></label>
+        <div class="field">
+          <label for="slug" data-t="slug"></label>
+          <input type="text" id="slug" class="ltr" dir="ltr" value="" placeholder="my-school" autocomplete="off" spellcheck="false">
+          <span class="hint" data-t="slugHint"></span>
         </div>
-        <div class="field" id="googleBox">
-          <label for="links" data-t="links"></label>
-          <textarea id="links" dir="ltr" spellcheck="false" placeholder="https://docs.google.com/spreadsheets/d/.../edit?gid=0"></textarea>
-          <span class="hint" data-t="linksHint"></span>
-        </div>
-        <div class="field" id="excelBox" hidden>
-          <label for="xlsx" data-t="xlsx"></label>
-          <input type="file" id="xlsx" accept=".xlsx,.xls,.csv">
-          <span class="hint" data-t="xlsxHint"></span>
-        </div>
-        <div class="actions">
-          <button type="button" class="btn" id="read" data-t="read"></button>
-          <p class="status" id="status" aria-live="polite"></p>
-        </div>
-        <div class="chips" id="chips"></div>
-      </section>
-
-      <section class="step">
-        <h2><span class="num">3</span><span data-t="s3"></span></h2>
         <div class="actions">
           <button type="button" class="btn" id="download" data-t="download" disabled></button>
           <span class="hint" id="fname"></span>
@@ -202,12 +211,8 @@ html[dir="ltr"] textarea,html[dir="ltr"] .ltr{text-align:left}
           <span class="link" id="finalLink"></span>
           <div class="actions"><button type="button" class="btn ghost" id="copy" data-t="copy"></button><span class="hint" id="copied"></span></div>
         </div>
-        <ol class="how">
-          <li data-t="how1"></li>
-          <li data-h="how2"></li>
-          <li data-t="how3"></li>
-        </ol>
-      </section>
+        <ol class="how"><li data-t="how1"></li><li data-h="how2"></li><li data-t="how3"></li></ol>
+      </details>
     </div>
 
     <aside class="preview">
@@ -218,7 +223,7 @@ html[dir="ltr"] textarea,html[dir="ltr"] .ltr{text-align:left}
 </div>
 
 <script>
-var TPL = "<!DOCTYPE html>\n<html lang=\"__LANG__\" dir=\"__DIR__\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>__TITLE__<\/title>\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Rubik:wght@500;600;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap\">\n<style>\n/* Layout: one column; month buttons as a grid, tasks grouped by school week below */\n:root{\n  --bg:#f3f4f8; --surface:#ffffff; --ink:#1b2340; --muted:#5d6480; --line:#dde0ea;\n  --board:#1f3a8a; --board-ink:#f1f3fb; --accent:#c9962e; --accent-soft:#f8efdb; --done:#3f8a5c;\n  --display:\"Rubik\",\"IBM Plex Sans Hebrew\",system-ui,sans-serif;\n  --body:\"IBM Plex Sans Hebrew\",\"IBM Plex Sans Arabic\",system-ui,sans-serif;\n}\n@media (prefers-color-scheme: dark){:root:not([data-theme=\"light\"]){\n  --bg:#11141f; --surface:#1a1f30; --ink:#e6e9f3; --muted:#9aa1bb; --line:#2c3350;\n  --board:#22397a; --board-ink:#f1f3fb; --accent:#e0b04f; --accent-soft:#332a17; --done:#6cc08d; color-scheme:dark}}\n:root[data-theme=\"dark\"]{\n  --bg:#11141f; --surface:#1a1f30; --ink:#e6e9f3; --muted:#9aa1bb; --line:#2c3350;\n  --board:#22397a; --board-ink:#f1f3fb; --accent:#e0b04f; --accent-soft:#332a17; --done:#6cc08d; color-scheme:dark}\n*{box-sizing:border-box}\nhtml,body{margin:0}\nbody{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;padding:0 16px}\n.wrap{max-width:760px;margin:0 auto;padding-block:28px 48px;display:flex;flex-direction:column;gap:22px}\nheader{background:var(--board);color:var(--board-ink);border-radius:14px;padding:18px;display:flex;align-items:center;gap:18px;border-bottom:4px solid var(--accent)}\n.logo{flex:none;background:#fff;border-radius:12px;padding:6px;width:120px}\n.logo img{display:block;width:100%;height:auto}\n.head-text{display:flex;flex-direction:column;gap:6px;min-width:0}\nheader h1{font-family:var(--display);font-weight:700;font-size:1.5rem;margin:0;text-wrap:balance;line-height:1.35}\nheader p{margin:0;opacity:.85;font-size:.92rem}\n.year{display:inline-block;font-size:.78rem;letter-spacing:.04em;background:rgba(255,255,255,.14);padding:2px 10px;border-radius:999px;align-self:flex-start}\n@media (max-width:520px){header{flex-direction:column;text-align:center}.head-text{align-items:center}.year{align-self:center}}\n.months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}\n.months button{font:inherit;font-family:var(--display);font-size:.98rem;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:background .15s,border-color .15s}\n.months button small{font-family:var(--body);font-size:.74rem;color:var(--muted)}\n.months button:hover{border-color:var(--accent)}\n.months button[aria-selected=\"true\"]{background:var(--accent);border-color:var(--accent);color:#2a1e08}\n.months button[aria-selected=\"true\"] small{color:#4a3714}\n.months button:focus-visible,.task input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n.now-dot{width:6px;height:6px;border-radius:50%;background:var(--done)}\n@media (max-width:620px){.months{grid-template-columns:repeat(4,minmax(0,1fr))}}\n@media (max-width:420px){.months{grid-template-columns:repeat(3,minmax(0,1fr))}}\n.summary{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}\n.summary h2{font-family:var(--display);font-size:1.4rem;margin:0}\n.summary span{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}\n.weeks{display:flex;flex-direction:column;gap:18px;margin-top:14px}\n.week{display:flex;flex-direction:column;gap:8px}\n.week-head{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.9rem;color:var(--muted)}\n.week-head::after{content:\"\";flex:1;height:1px;background:var(--line)}\n.pill{font-size:.72rem;font-weight:600;padding:1px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}\n.week.current .week-head{color:var(--ink)}\n.week.past{opacity:.6}\n.task{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}\n.week.current .task{border-color:var(--accent)}\n.task input{width:20px;height:20px;margin-top:3px;accent-color:var(--done);flex:none;cursor:pointer}\n.task p{margin:0;min-width:0;font-family:\"IBM Plex Sans Hebrew\",\"IBM Plex Sans Arabic\",system-ui,sans-serif}\n.task.is-done p{text-decoration:line-through;color:var(--muted)}\n.empty{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:22px;text-align:center;color:var(--muted);margin-top:14px}\nfooter{color:var(--muted);font-size:.82rem}\n.note{margin:0;color:var(--muted);font-size:.85rem}\n[hidden]{display:none!important}\n@media (prefers-reduced-motion:reduce){*{transition:none!important}}\n:root[lang=\"ar\"]{--display:\"Reem Kufi\",\"IBM Plex Sans Arabic\",system-ui,sans-serif;--body:\"IBM Plex Sans Arabic\",\"IBM Plex Sans Hebrew\",system-ui,sans-serif}\n:root[lang=\"en\"]{--display:\"Rubik\",system-ui,sans-serif;--body:\"Rubik\",system-ui,sans-serif}\n.task p{font-family:var(--body)!important}\n<\/style>\n<\/head>\n<body>\n<div class=\"wrap\">\n  <header>\n    __LOGO__\n    <div class=\"head-text\">\n      <span class=\"year\"><span data-c=\"year\"><\/span> __YEAR__<\/span>\n      <h1><span data-c=\"title\"><\/span><br>__SCHOOL__<\/h1>\n      <p data-c=\"intro\"><\/p>\n    <\/div>\n  <\/header>\n  <nav class=\"months\" role=\"tablist\" aria-label=\"\" id=\"months\"><\/nav>\n  <p id=\"note\" class=\"note\" aria-live=\"polite\" hidden><\/p>\n  <section id=\"panel\" role=\"tabpanel\" aria-live=\"polite\"><\/section>\n  <footer><span data-c=\"footer\"><\/span><br><span data-c=\"brand\"><\/span><\/footer>\n<\/div>\n<script>\nvar CONFIG = __CONFIG__;\n/* ---- قراءة لوح الجانت (مشترك بين المولّد والرزنامة) ---- */\nvar MONTH_DEFS = [\n  [1,\"ינואר\",[\"ינואר\",\"كانون الثاني\",\"يناير\"]],\n  [2,\"פברואר\",[\"פברואר\",\"شباط\",\"فبراير\"]],\n  [3,\"מרץ\",[\"מרץ\",\"מרס\",\"آذار\",\"مارس\"]],\n  [4,\"אפריל\",[\"אפריל\",\"نيسان\",\"أبريل\",\"ابريل\"]],\n  [5,\"מאי\",[\"מאי\",\"أيار\",\"مايو\"]],\n  [6,\"יוני\",[\"יוני\",\"حزيران\",\"يونيو\"]],\n  [7,\"יולי\",[\"יולי\",\"تموز\",\"يوليو\"]],\n  [8,\"אוגוסט\",[\"אוגוסט\",\"آب\",\"أغسطس\",\"اغسطس\"]],\n  [9,\"ספטמבר\",[\"ספטמבר\",\"أيلول\",\"سبتمبر\"]],\n  [10,\"אוקטובר\",[\"אוקטובר\",\"تشرين الأول\",\"أكتوبر\",\"اكتوبر\"]],\n  [11,\"נובמבר\",[\"נובמבר\",\"تشرين الثاني\",\"نوفمبر\"]],\n  [12,\"דצמבר\",[\"דצמבר\",\"كانون الأول\",\"ديسمبر\"]]\n];\nvar WEEK_ORD = {\"ראשון\":1,\"שני\":2,\"שלישי\":3,\"רביעי\":4,\"חמישי\":5,\n  \"الاول\":1,\"اول\":1,\"الثاني\":2,\"ثاني\":2,\"الثالث\":3,\"ثالث\":3,\"الرابع\":4,\"رابع\":4,\"الخامس\":5,\"خامس\":5};\nvar WEEK_NAMES = {0:\"משימות החודש\",1:\"שבוע ראשון\",2:\"שבוע שני\",3:\"שבוע שלישי\",4:\"שבוע רביעי\",5:\"שבוע חמישי\"};\n\nfunction normText(s){\n  return String(s == null ? \"\" : s)\n    .replace(/[ً-ْ]/g,\"\").replace(/[أإآ]/g,\"ا\")\n    .replace(/['\"׳״.\\-–]/g,\" \").replace(/\\d+/g,\" \").replace(/\\s+/g,\" \").trim();\n}\nfunction matchMonth(name){\n  var n = normText(name).replace(/ /g,\"\");\n  if (n.length < 3 && n !== 'اب') return null;\n  for (var i=0;i<MONTH_DEFS.length;i++){\n    var d = MONTH_DEFS[i];\n    for (var j=0;j<d[2].length;j++){\n      var x = normText(d[2][j]).replace(/ /g,\"\");\n      if (x === n) return {num:d[0], ar:d[1]};\n      if (/[֐-׿]/.test(n) && x.indexOf(n) === 0) return {num:d[0], ar:d[1]};\n    }\n  }\n  return null;\n}\nfunction matchWeek(label){\n  var raw = String(label == null ? \"\" : label).trim();\n  if (raw.length > 30) return 0;\n  var n = normText(raw);\n  if (!/^(שבוע|الاسبوع|اسبوع)/.test(n)) return 0;\n  var dg = raw.match(/\\d/);\n  if (dg) return Math.min(5, Math.max(1, +dg[0]));\n  var rest = n.replace(\"שבוע\",\"\").replace(\"الاسبوع\",\"\").replace(\"اسبوع\",\"\").trim().split(\" \")[0];\n  return WEEK_ORD[rest] || 0;\n}\nfunction dateWeek(t){\n  var d = String(t).match(/^\\s*(\\d{1,2})\\s*[\\/.]\\s*\\d{1,2}/);\n  if (!d) return 0;\n  var n = +d[1];\n  return (n >= 1 && n <= 31) ? Math.min(5, Math.ceil(n / 7)) : 0;\n}\nfunction parseCSV(text){\n  var rows=[], row=[], cell=\"\", q=false;\n  for (var i=0;i<text.length;i++){\n    var ch=text[i];\n    if (q){ if (ch==='\"'){ if (text[i+1]==='\"'){cell+='\"';i++;} else q=false; } else cell+=ch; }\n    else if (ch==='\"') q=true;\n    else if (ch===','){ row.push(cell); cell=\"\"; }\n    else if (ch==='\\n'){ row.push(cell); rows.push(row); row=[]; cell=\"\"; }\n    else if (ch!=='\\r') cell+=ch;\n  }\n  if (cell!==\"\" || row.length){ row.push(cell); rows.push(row); }\n  return rows;\n}\nfunction monthsFromRows(v, startYear){\n  var hr=-1, r, c;\n  for (r=0;r<Math.min(v.length,20);r++){\n    var n=0; for (c=0;c<(v[r]||[]).length;c++) if (matchMonth(v[r][c])) n++;\n    if (n>=2){ hr=r; break; }\n  }\n  if (hr<0) return [];\n  var wc=-1;\n  for (c=0;c<v[hr].length && wc<0;c++){\n    if (matchMonth(v[hr][c])) continue;\n    var wn=0; for (r=hr+1;r<v.length;r++){ if (matchWeek((v[r]||[])[c])) wn++; }\n    if (wn>=2) wc=c;\n  }\n  var out=[], h=v[hr];\n  for (c=0;c<h.length;c++){\n    if (c===wc) continue;\n    var info=matchMonth(h[c]); if (!info) continue;\n    var m={he:String(h[c]).trim(), ar:info.ar, num:info.num, year: info.num>=8 ? startYear : startYear+1, weeks:{}};\n    var w=0;\n    for (r=hr+1;r<v.length;r++){\n      var row=v[r]||[];\n      if (wc>=0){ var x=matchWeek(row[wc]); if (x) w=x; }\n      var t=String(row[c]==null?\"\":row[c]).trim();\n      if (t && (wc<0 || w)){ var k=wc<0?dateWeek(t):w; (m.weeks[k]=m.weeks[k]||[]).push(t); }\n    }\n    out.push(m);\n  }\n  return out;\n}\nfunction mergeMonths(list){\n  var map={}, out=[];\n  list.forEach(function(m){\n    var k=m.year+\"-\"+m.num;\n    if (!map[k]){ map[k]={he:m.he, ar:m.ar, num:m.num, year:m.year, weeks:{}}; out.push(map[k]); }\n    Object.keys(m.weeks).forEach(function(w){ map[k].weeks[w]=(map[k].weeks[w]||[]).concat(m.weeks[w]); });\n  });\n  return out.sort(function(a,b){ return (a.year*12+a.num)-(b.year*12+b.num); });\n}\nfunction gvizUrl(src){\n  return \"https://docs.google.com/spreadsheets/d/\"+src.id+\"/gviz/tq?tqx=out:csv&headers=1&gid=\"+encodeURIComponent(src.gid)+\"&t=\"+Date.now();\n}\n\n(function(){\n  var T={\n    he:{title:\"לוח העבודה של הצוות החינוכי\",year:\"שנת הלימודים\",intro:\"בחרו חודש כדי לראות מה צריך להגיש בו. סמנו כל משימה לאחר שהושלמה.\",\n      footer:\"הסימונים נשמרים במכשיר שלך בלבד, ושאר הצוות לא רואה אותם.\",brand:\"© הבזקים חכמים עם מונא מוסטפא\",nav:\"חודשים\",\n      months:[\"ינואר\",\"פברואר\",\"מרץ\",\"אפריל\",\"מאי\",\"יוני\",\"יולי\",\"אוגוסט\",\"ספטמבר\",\"אוקטובר\",\"נובמבר\",\"דצמבר\"],\n      weeks:[\"משימות החודש\",\"שבוע ראשון\",\"שבוע שני\",\"שבוע שלישי\",\"שבוע רביעי\",\"שבוע חמישי\"],\n      n:function(n){return n>1?n+\" משימות\":(n===1?\"משימה אחת\":\"אין משימות\");},done:function(a,b){return \"הושלמו \"+a+\" מתוך \"+b;},\n      none:\"אין משימות לחודש זה.\",noMonths:\"אין עדיין חודשים בלוח.\",thisWeek:\"השבוע\",current:\"החודש הנוכחי\",\n      stale:\"לא ניתן לטעון את העדכון האחרון מהגיליון. מוצג עותק שמור.\"},\n    ar:{title:\"رزنامة عمل الطاقم التربوي\",year:\"العام الدراسي\",intro:\"اختر الشهر لترى ما المطلوب تقديمه فيه. علّم على المهمة بعد إنجازها.\",\n      footer:\"علامات الإنجاز محفوظة على جهازك فقط، ولا يراها باقي الطاقم.\",brand:\"© ومضات ذكية مع منى مصطفى\",nav:\"الأشهر\",\n      months:[\"كانون الثاني\",\"شباط\",\"آذار\",\"نيسان\",\"أيار\",\"حزيران\",\"تموز\",\"آب\",\"أيلول\",\"تشرين الأول\",\"تشرين الثاني\",\"كانون الأول\"],\n      weeks:[\"مهام الشهر\",\"الأسبوع الأول\",\"الأسبوع الثاني\",\"الأسبوع الثالث\",\"الأسبوع الرابع\",\"الأسبوع الخامس\"],\n      n:function(n){return n>2&&n<11?n+\" مهام\":(n===1?\"مهمة واحدة\":(n===2?\"مهمتان\":(n===0?\"لا مهام\":n+\" مهمة\")));},done:function(a,b){return \"أُنجز \"+a+\" من \"+b;},\n      none:\"لا توجد مهام مطلوبة في هذا الشهر.\",noMonths:\"لا توجد أشهر في الرزنامة بعد.\",thisWeek:\"هذا الأسبوع\",current:\"الشهر الحالي\",\n      stale:\"تعذّر تحميل آخر تحديث من الجدول، تظهر الآن نسخة محفوظة.\"},\n    en:{title:\"Staff work calendar\",year:\"School year\",intro:\"Choose a month to see what is due. Tick each task when it is done.\",\n      footer:\"Your ticks are saved on this device only; other staff don't see them.\",brand:\"© Smart Flashes with Muna Mustafa\",nav:\"Months\",\n      months:[\"January\",\"February\",\"March\",\"April\",\"May\",\"June\",\"July\",\"August\",\"September\",\"October\",\"November\",\"December\"],\n      weeks:[\"This month's tasks\",\"Week 1\",\"Week 2\",\"Week 3\",\"Week 4\",\"Week 5\"],\n      n:function(n){return n===1?\"1 task\":(n===0?\"No tasks\":n+\" tasks\");},done:function(a,b){return a+\" of \"+b+\" done\";},\n      none:\"No tasks this month.\",noMonths:\"No months in the calendar yet.\",thisWeek:\"This week\",current:\"Current month\",\n      stale:\"Couldn't load the latest update from the sheet; showing a saved copy.\"}\n  };\n  var t=T[CONFIG.lang]||T.he;\n  Array.prototype.forEach.call(document.querySelectorAll(\"[data-c]\"),function(el){ el.textContent=t[el.getAttribute(\"data-c\")]; });\n  document.getElementById(\"months\").setAttribute(\"aria-label\",t.nav);\n  var today=new Date();\n  var todayOrd=today.getFullYear()*12+(today.getMonth()+1);\n  var curWeek=Math.min(5,Math.ceil(today.getDate()/7));\n  function ord(m){ return m.year*12+m.num; }\n  function keyOf(m){ return m.year+\"-\"+m.num; }\n  var MONTHS=[], shown=\"\", done={};\n  try{ done=JSON.parse(localStorage.getItem(CONFIG.store)||\"{}\"); }catch(e){ done={}; }\n  function save(){ try{ localStorage.setItem(CONFIG.store,JSON.stringify(done)); }catch(e){} }\n  function esc(s){ return String(s).replace(/[&<>\"]/g,function(c){return {\"&\":\"&amp;\",\"<\":\"&lt;\",\">\":\"&gt;\",'\"':\"&quot;\"}[c];}); }\n  function count(m){ return Object.keys(m.weeks).reduce(function(n,w){return n+m.weeks[w].length;},0); }\n  var monthsEl=document.getElementById(\"months\"), panel=document.getElementById(\"panel\"), note=document.getElementById(\"note\");\n\n  function render(months, selected){\n    MONTHS=mergeMonths(months);\n    monthsEl.innerHTML=\"\";\n    MONTHS.forEach(function(m){\n      var b=document.createElement(\"button\");\n      b.type=\"button\"; b.id=\"tab-\"+keyOf(m); b.setAttribute(\"role\",\"tab\");\n      var n=count(m);\n      b.innerHTML=\"<span>\"+esc(t.months[m.num-1])+\"<\/span><small>\"+t.n(n)+\"<\/small>\"+(ord(m)===todayOrd?'<span class=\"now-dot\" title=\"'+esc(t.current)+'\"><\/span>':\"\");\n      b.addEventListener(\"click\",function(){ show(keyOf(m)); });\n      monthsEl.appendChild(b);\n    });\n    var cur=MONTHS.filter(function(m){return ord(m)===todayOrd;})[0];\n    var has=MONTHS.some(function(m){return keyOf(m)===selected;});\n    show(has?selected:(cur?keyOf(cur):(MONTHS[0]?keyOf(MONTHS[0]):\"\")));\n  }\n  function show(key){\n    var m=MONTHS.filter(function(x){return keyOf(x)===key;})[0]||MONTHS[0];\n    if(!m){ panel.innerHTML='<div class=\"empty\">'+t.noMonths+'<\/div>'; return; }\n    var k=keyOf(m); shown=k;\n    Array.prototype.forEach.call(monthsEl.querySelectorAll(\"button\"),function(b){ b.setAttribute(\"aria-selected\", b.id===\"tab-\"+k); });\n    var total=count(m);\n    var weeks=Object.keys(m.weeks).map(Number).sort(function(a,b){return a-b;});\n    var finished=weeks.reduce(function(n,w){ return n+m.weeks[w].filter(function(t){return done[k+\"|\"+t];}).length; },0);\n    var sub='';\n    var html='<div class=\"summary\"><h2>'+esc(t.months[m.num-1])+sub+'<\/h2><span>'+(total?t.done(finished,total):'')+'<\/span><\/div>';\n    if(!weeks.length){ html+='<div class=\"empty\">'+t.none+'<\/div>'; }\n    else{\n      html+='<div class=\"weeks\">';\n      weeks.forEach(function(w){\n        var cls=\"week\";\n        if(w>0){\n          if(ord(m)===todayOrd){ if(w===curWeek) cls+=\" current\"; else if(w<curWeek) cls+=\" past\"; }\n          else if(ord(m)<todayOrd) cls+=\" past\";\n        } else if(ord(m)<todayOrd) cls+=\" past\";\n        html+='<div class=\"'+cls+'\"><div class=\"week-head\">'+t.weeks[w]+(cls.indexOf(\"current\")>-1?' <span class=\"pill\">'+t.thisWeek+'<\/span>':'')+'<\/div>';\n        m.weeks[w].forEach(function(t,i){\n          var id=k+\"|\"+t;\n          html+='<label class=\"task'+(done[id]?' is-done':'')+'\"><input type=\"checkbox\" id=\"t-'+k+'-'+w+'-'+i+'\" data-id=\"'+esc(id)+'\"'+(done[id]?' checked':'')+'><p dir=\"auto\">'+esc(t)+'<\/p><\/label>';\n        });\n        html+='<\/div>';\n      });\n      html+='<\/div>';\n    }\n    panel.innerHTML=html;\n    Array.prototype.forEach.call(panel.querySelectorAll(\"input[type=checkbox]\"),function(cb){\n      cb.addEventListener(\"change\",function(){ if(cb.checked) done[cb.dataset.id]=true; else delete done[cb.dataset.id]; save(); show(k); });\n    });\n  }\n\n  render(CONFIG.data||[]);\n  if(CONFIG.sources && CONFIG.sources.length){\n    Promise.all(CONFIG.sources.map(function(src){\n      return fetch(gvizUrl(src),{cache:\"no-store\"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })\n        .then(function(txt){ return monthsFromRows(parseCSV(txt), CONFIG.startYear); });\n    })).then(function(lists){\n      var all=[].concat.apply([],lists);\n      if(!all.length) throw new Error(\"empty\");\n      render(all, shown); note.hidden=true;\n    }).catch(function(){\n      note.textContent=t.stale; note.hidden=false;\n    });\n  }\n})();\n<\/script>\n<\/body>\n<\/html>\n";
+var TPL = "<!DOCTYPE html>\n<html lang=\"__LANG__\" dir=\"__DIR__\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>__TITLE__<\/title>\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Rubik:wght@500;600;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap\">\n<style>\n/* Layout: one column; month buttons as a grid, tasks grouped by school week below */\n:root{\n  --bg:#f3f4f8; --surface:#ffffff; --ink:#1b2340; --muted:#5d6480; --line:#dde0ea;\n  --board:#1f3a8a; --board-ink:#f1f3fb; --accent:#c9962e; --accent-soft:#f8efdb; --done:#3f8a5c;\n  --display:\"Rubik\",\"IBM Plex Sans Hebrew\",system-ui,sans-serif;\n  --body:\"IBM Plex Sans Hebrew\",\"IBM Plex Sans Arabic\",system-ui,sans-serif;\n}\n@media (prefers-color-scheme: dark){:root:not([data-theme=\"light\"]){\n  --bg:#11141f; --surface:#1a1f30; --ink:#e6e9f3; --muted:#9aa1bb; --line:#2c3350;\n  --board:#22397a; --board-ink:#f1f3fb; --accent:#e0b04f; --accent-soft:#332a17; --done:#6cc08d; color-scheme:dark}}\n:root[data-theme=\"dark\"]{\n  --bg:#11141f; --surface:#1a1f30; --ink:#e6e9f3; --muted:#9aa1bb; --line:#2c3350;\n  --board:#22397a; --board-ink:#f1f3fb; --accent:#e0b04f; --accent-soft:#332a17; --done:#6cc08d; color-scheme:dark}\n*{box-sizing:border-box}\nhtml,body{margin:0}\nbody{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;padding:0 16px}\n.wrap{max-width:760px;margin:0 auto;padding-block:28px 48px;display:flex;flex-direction:column;gap:22px}\nheader{background:var(--board);color:var(--board-ink);border-radius:14px;padding:18px;display:flex;align-items:center;gap:18px;border-bottom:4px solid var(--accent)}\n.logo{flex:none;background:#fff;border-radius:12px;padding:6px;width:120px}\n.logo img{display:block;width:100%;height:auto}\n.head-text{display:flex;flex-direction:column;gap:6px;min-width:0}\nheader h1{font-family:var(--display);font-weight:700;font-size:1.5rem;margin:0;text-wrap:balance;line-height:1.35}\nheader p{margin:0;opacity:.85;font-size:.92rem}\n.year{display:inline-block;font-size:.78rem;letter-spacing:.04em;background:rgba(255,255,255,.14);padding:2px 10px;border-radius:999px;align-self:flex-start}\n@media (max-width:520px){header{flex-direction:column;text-align:center}.head-text{align-items:center}.year{align-self:center}}\n.months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}\n.months button{font:inherit;font-family:var(--display);font-size:.98rem;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:background .15s,border-color .15s}\n.months button small{font-family:var(--body);font-size:.74rem;color:var(--muted)}\n.months button:hover{border-color:var(--accent)}\n.months button[aria-selected=\"true\"]{background:var(--accent);border-color:var(--accent);color:#2a1e08}\n.months button[aria-selected=\"true\"] small{color:#4a3714}\n.months button:focus-visible,.task input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n.now-dot{width:6px;height:6px;border-radius:50%;background:var(--done)}\n@media (max-width:620px){.months{grid-template-columns:repeat(4,minmax(0,1fr))}}\n@media (max-width:420px){.months{grid-template-columns:repeat(3,minmax(0,1fr))}}\n.summary{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}\n.summary h2{font-family:var(--display);font-size:1.4rem;margin:0}\n.summary span{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}\n.weeks{display:flex;flex-direction:column;gap:18px;margin-top:14px}\n.week{display:flex;flex-direction:column;gap:8px}\n.week-head{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.9rem;color:var(--muted)}\n.week-head::after{content:\"\";flex:1;height:1px;background:var(--line)}\n.pill{font-size:.72rem;font-weight:600;padding:1px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}\n.week.current .week-head{color:var(--ink)}\n.week.past{opacity:.6}\n.task{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}\n.week.current .task{border-color:var(--accent)}\n.task input{width:20px;height:20px;margin-top:3px;accent-color:var(--done);flex:none;cursor:pointer}\n.task p{margin:0;min-width:0;font-family:\"IBM Plex Sans Hebrew\",\"IBM Plex Sans Arabic\",system-ui,sans-serif}\n.task.is-done p{text-decoration:line-through;color:var(--muted)}\n.empty{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:22px;text-align:center;color:var(--muted);margin-top:14px}\nfooter{color:var(--muted);font-size:.82rem}\n.note{margin:0;color:var(--muted);font-size:.85rem}\n[hidden]{display:none!important}\n@media (prefers-reduced-motion:reduce){*{transition:none!important}}\n:root[lang=\"ar\"]{--display:\"Reem Kufi\",\"IBM Plex Sans Arabic\",system-ui,sans-serif;--body:\"IBM Plex Sans Arabic\",\"IBM Plex Sans Hebrew\",system-ui,sans-serif}\n:root[lang=\"en\"]{--display:\"Rubik\",system-ui,sans-serif;--body:\"Rubik\",system-ui,sans-serif}\n.task p{font-family:var(--body)!important}\n<\/style>\n<\/head>\n<body>\n<div class=\"wrap\">\n  <header>\n    __LOGO__\n    <div class=\"head-text\">\n      <span class=\"year\"><span data-c=\"year\"><\/span> __YEAR__<\/span>\n      <h1><span data-c=\"title\"><\/span><br>__SCHOOL__<\/h1>\n      <p data-c=\"intro\"><\/p>\n    <\/div>\n  <\/header>\n  <nav class=\"months\" role=\"tablist\" aria-label=\"\" id=\"months\"><\/nav>\n  <p id=\"note\" class=\"note\" aria-live=\"polite\" hidden><\/p>\n  <section id=\"panel\" role=\"tabpanel\" aria-live=\"polite\"><\/section>\n  <footer><span data-c=\"footer\"><\/span><br><span data-c=\"brand\"><\/span><\/footer>\n<\/div>\n<script>\nvar CONFIG = __CONFIG__;\n/* ---- قراءة لوح الجانت (مشترك بين المولّد والرزنامة) ---- */\nvar MONTH_DEFS = [\n  [1,\"ינואר\",[\"ינואר\",\"كانون الثاني\",\"يناير\"]],\n  [2,\"פברואר\",[\"פברואר\",\"شباط\",\"فبراير\"]],\n  [3,\"מרץ\",[\"מרץ\",\"מרס\",\"آذار\",\"مارس\"]],\n  [4,\"אפריל\",[\"אפריל\",\"نيسان\",\"أبريل\",\"ابريل\"]],\n  [5,\"מאי\",[\"מאי\",\"أيار\",\"مايو\"]],\n  [6,\"יוני\",[\"יוני\",\"حزيران\",\"يونيو\"]],\n  [7,\"יולי\",[\"יולי\",\"تموز\",\"يوليو\"]],\n  [8,\"אוגוסט\",[\"אוגוסט\",\"آب\",\"أغسطس\",\"اغسطس\"]],\n  [9,\"ספטמבר\",[\"ספטמבר\",\"أيلول\",\"سبتمبر\"]],\n  [10,\"אוקטובר\",[\"אוקטובר\",\"تشرين الأول\",\"أكتوبر\",\"اكتوبر\"]],\n  [11,\"נובמבר\",[\"נובמבר\",\"تشرين الثاني\",\"نوفمبر\"]],\n  [12,\"דצמבר\",[\"דצמבר\",\"كانون الأول\",\"ديسمبر\"]]\n];\nvar WEEK_ORD = {\"ראשון\":1,\"שני\":2,\"שלישי\":3,\"רביעי\":4,\"חמישי\":5,\n  \"الاول\":1,\"اول\":1,\"الثاني\":2,\"ثاني\":2,\"الثالث\":3,\"ثالث\":3,\"الرابع\":4,\"رابع\":4,\"الخامس\":5,\"خامس\":5};\nvar WEEK_NAMES = {0:\"משימות החודש\",1:\"שבוע ראשון\",2:\"שבוע שני\",3:\"שבוע שלישי\",4:\"שבוע רביעי\",5:\"שבוע חמישי\"};\n\nfunction normText(s){\n  return String(s == null ? \"\" : s)\n    .replace(/[ً-ْ]/g,\"\").replace(/[أإآ]/g,\"ا\")\n    .replace(/['\"׳״.\\-–]/g,\" \").replace(/\\d+/g,\" \").replace(/\\s+/g,\" \").trim();\n}\nfunction matchMonth(name){\n  var n = normText(name).replace(/ /g,\"\");\n  if (n.length < 3 && n !== 'اب') return null;\n  for (var i=0;i<MONTH_DEFS.length;i++){\n    var d = MONTH_DEFS[i];\n    for (var j=0;j<d[2].length;j++){\n      var x = normText(d[2][j]).replace(/ /g,\"\");\n      if (x === n) return {num:d[0], ar:d[1]};\n      if (/[֐-׿]/.test(n) && x.indexOf(n) === 0) return {num:d[0], ar:d[1]};\n    }\n  }\n  return null;\n}\nfunction matchWeek(label){\n  var raw = String(label == null ? \"\" : label).trim();\n  if (raw.length > 30) return 0;\n  var n = normText(raw);\n  if (!/^(שבוע|الاسبوع|اسبوع)/.test(n)) return 0;\n  var dg = raw.match(/\\d/);\n  if (dg) return Math.min(5, Math.max(1, +dg[0]));\n  var rest = n.replace(\"שבוע\",\"\").replace(\"الاسبوع\",\"\").replace(\"اسبوع\",\"\").trim().split(\" \")[0];\n  return WEEK_ORD[rest] || 0;\n}\nfunction dateWeek(t){\n  var d = String(t).match(/^\\s*(\\d{1,2})\\s*[\\/.]\\s*\\d{1,2}/);\n  if (!d) return 0;\n  var n = +d[1];\n  return (n >= 1 && n <= 31) ? Math.min(5, Math.ceil(n / 7)) : 0;\n}\nfunction parseCSV(text){\n  var rows=[], row=[], cell=\"\", q=false;\n  for (var i=0;i<text.length;i++){\n    var ch=text[i];\n    if (q){ if (ch==='\"'){ if (text[i+1]==='\"'){cell+='\"';i++;} else q=false; } else cell+=ch; }\n    else if (ch==='\"') q=true;\n    else if (ch===','){ row.push(cell); cell=\"\"; }\n    else if (ch==='\\n'){ row.push(cell); rows.push(row); row=[]; cell=\"\"; }\n    else if (ch!=='\\r') cell+=ch;\n  }\n  if (cell!==\"\" || row.length){ row.push(cell); rows.push(row); }\n  return rows;\n}\nfunction monthsFromRows(v, startYear){\n  var hr=-1, r, c;\n  for (r=0;r<Math.min(v.length,20);r++){\n    var n=0; for (c=0;c<(v[r]||[]).length;c++) if (matchMonth(v[r][c])) n++;\n    if (n>=2){ hr=r; break; }\n  }\n  if (hr<0) return [];\n  var wc=-1;\n  for (c=0;c<v[hr].length && wc<0;c++){\n    if (matchMonth(v[hr][c])) continue;\n    var wn=0; for (r=hr+1;r<v.length;r++){ if (matchWeek((v[r]||[])[c])) wn++; }\n    if (wn>=2) wc=c;\n  }\n  var out=[], h=v[hr];\n  for (c=0;c<h.length;c++){\n    if (c===wc) continue;\n    var info=matchMonth(h[c]); if (!info) continue;\n    var m={he:String(h[c]).trim(), ar:info.ar, num:info.num, year: info.num>=8 ? startYear : startYear+1, weeks:{}};\n    var w=0;\n    for (r=hr+1;r<v.length;r++){\n      var row=v[r]||[];\n      if (wc>=0){ var x=matchWeek(row[wc]); if (x) w=x; }\n      var t=String(row[c]==null?\"\":row[c]).trim();\n      if (t && (wc<0 || w)){ var k=wc<0?dateWeek(t):w; (m.weeks[k]=m.weeks[k]||[]).push(t); }\n    }\n    out.push(m);\n  }\n  return out;\n}\nfunction mergeMonths(list){\n  var map={}, out=[];\n  list.forEach(function(m){\n    var k=m.year+\"-\"+m.num;\n    if (!map[k]){ map[k]={he:m.he, ar:m.ar, num:m.num, year:m.year, weeks:{}}; out.push(map[k]); }\n    Object.keys(m.weeks).forEach(function(w){ map[k].weeks[w]=(map[k].weeks[w]||[]).concat(m.weeks[w]); });\n  });\n  return out.sort(function(a,b){ return (a.year*12+a.num)-(b.year*12+b.num); });\n}\nfunction gvizUrl(src){\n  return \"https://docs.google.com/spreadsheets/d/\"+src.id+\"/gviz/tq?tqx=out:csv&headers=1\"+(src.gid?\"&gid=\"+encodeURIComponent(src.gid):\"\")+\"&t=\"+Date.now();\n}\n\n(function(){\n  var T={\n    he:{title:\"לוח העבודה של הצוות החינוכי\",year:\"שנת הלימודים\",intro:\"בחרו חודש כדי לראות מה צריך להגיש בו. סמנו כל משימה לאחר שהושלמה.\",\n      footer:\"הסימונים נשמרים במכשיר שלך בלבד, ושאר הצוות לא רואה אותם.\",brand:\"© הבזקים חכמים עם מונא מוסטפא\",nav:\"חודשים\",\n      months:[\"ינואר\",\"פברואר\",\"מרץ\",\"אפריל\",\"מאי\",\"יוני\",\"יולי\",\"אוגוסט\",\"ספטמבר\",\"אוקטובר\",\"נובמבר\",\"דצמבר\"],\n      weeks:[\"משימות החודש\",\"שבוע ראשון\",\"שבוע שני\",\"שבוע שלישי\",\"שבוע רביעי\",\"שבוע חמישי\"],\n      n:function(n){return n>1?n+\" משימות\":(n===1?\"משימה אחת\":\"אין משימות\");},done:function(a,b){return \"הושלמו \"+a+\" מתוך \"+b;},\n      none:\"אין משימות לחודש זה.\",noMonths:\"אין עדיין חודשים בלוח.\",thisWeek:\"השבוע\",current:\"החודש הנוכחי\",\n      stale:\"לא ניתן לטעון את העדכון האחרון מהגיליון. מוצג עותק שמור.\"},\n    ar:{title:\"رزنامة عمل الطاقم التربوي\",year:\"العام الدراسي\",intro:\"اختر الشهر لترى ما المطلوب تقديمه فيه. علّم على المهمة بعد إنجازها.\",\n      footer:\"علامات الإنجاز محفوظة على جهازك فقط، ولا يراها باقي الطاقم.\",brand:\"© ومضات ذكية مع منى مصطفى\",nav:\"الأشهر\",\n      months:[\"كانون الثاني\",\"شباط\",\"آذار\",\"نيسان\",\"أيار\",\"حزيران\",\"تموز\",\"آب\",\"أيلول\",\"تشرين الأول\",\"تشرين الثاني\",\"كانون الأول\"],\n      weeks:[\"مهام الشهر\",\"الأسبوع الأول\",\"الأسبوع الثاني\",\"الأسبوع الثالث\",\"الأسبوع الرابع\",\"الأسبوع الخامس\"],\n      n:function(n){return n>2&&n<11?n+\" مهام\":(n===1?\"مهمة واحدة\":(n===2?\"مهمتان\":(n===0?\"لا مهام\":n+\" مهمة\")));},done:function(a,b){return \"أُنجز \"+a+\" من \"+b;},\n      none:\"لا توجد مهام مطلوبة في هذا الشهر.\",noMonths:\"لا توجد أشهر في الرزنامة بعد.\",thisWeek:\"هذا الأسبوع\",current:\"الشهر الحالي\",\n      stale:\"تعذّر تحميل آخر تحديث من الجدول، تظهر الآن نسخة محفوظة.\"},\n    en:{title:\"Staff work calendar\",year:\"School year\",intro:\"Choose a month to see what is due. Tick each task when it is done.\",\n      footer:\"Your ticks are saved on this device only; other staff don't see them.\",brand:\"© Smart Flashes with Muna Mustafa\",nav:\"Months\",\n      months:[\"January\",\"February\",\"March\",\"April\",\"May\",\"June\",\"July\",\"August\",\"September\",\"October\",\"November\",\"December\"],\n      weeks:[\"This month's tasks\",\"Week 1\",\"Week 2\",\"Week 3\",\"Week 4\",\"Week 5\"],\n      n:function(n){return n===1?\"1 task\":(n===0?\"No tasks\":n+\" tasks\");},done:function(a,b){return a+\" of \"+b+\" done\";},\n      none:\"No tasks this month.\",noMonths:\"No months in the calendar yet.\",thisWeek:\"This week\",current:\"Current month\",\n      stale:\"Couldn't load the latest update from the sheet; showing a saved copy.\"}\n  };\n  var t=T[CONFIG.lang]||T.he;\n  Array.prototype.forEach.call(document.querySelectorAll(\"[data-c]\"),function(el){ el.textContent=t[el.getAttribute(\"data-c\")]; });\n  document.getElementById(\"months\").setAttribute(\"aria-label\",t.nav);\n  var today=new Date();\n  var todayOrd=today.getFullYear()*12+(today.getMonth()+1);\n  var curWeek=Math.min(5,Math.ceil(today.getDate()/7));\n  function ord(m){ return m.year*12+m.num; }\n  function keyOf(m){ return m.year+\"-\"+m.num; }\n  var MONTHS=[], shown=\"\", done={};\n  try{ done=JSON.parse(localStorage.getItem(CONFIG.store)||\"{}\"); }catch(e){ done={}; }\n  function save(){ try{ localStorage.setItem(CONFIG.store,JSON.stringify(done)); }catch(e){} }\n  function esc(s){ return String(s).replace(/[&<>\"]/g,function(c){return {\"&\":\"&amp;\",\"<\":\"&lt;\",\">\":\"&gt;\",'\"':\"&quot;\"}[c];}); }\n  function count(m){ return Object.keys(m.weeks).reduce(function(n,w){return n+m.weeks[w].length;},0); }\n  var monthsEl=document.getElementById(\"months\"), panel=document.getElementById(\"panel\"), note=document.getElementById(\"note\");\n\n  function render(months, selected){\n    MONTHS=mergeMonths(months);\n    monthsEl.innerHTML=\"\";\n    MONTHS.forEach(function(m){\n      var b=document.createElement(\"button\");\n      b.type=\"button\"; b.id=\"tab-\"+keyOf(m); b.setAttribute(\"role\",\"tab\");\n      var n=count(m);\n      b.innerHTML=\"<span>\"+esc(t.months[m.num-1])+\"<\/span><small>\"+t.n(n)+\"<\/small>\"+(ord(m)===todayOrd?'<span class=\"now-dot\" title=\"'+esc(t.current)+'\"><\/span>':\"\");\n      b.addEventListener(\"click\",function(){ show(keyOf(m)); });\n      monthsEl.appendChild(b);\n    });\n    var cur=MONTHS.filter(function(m){return ord(m)===todayOrd;})[0];\n    var has=MONTHS.some(function(m){return keyOf(m)===selected;});\n    show(has?selected:(cur?keyOf(cur):(MONTHS[0]?keyOf(MONTHS[0]):\"\")));\n  }\n  function show(key){\n    var m=MONTHS.filter(function(x){return keyOf(x)===key;})[0]||MONTHS[0];\n    if(!m){ panel.innerHTML='<div class=\"empty\">'+t.noMonths+'<\/div>'; return; }\n    var k=keyOf(m); shown=k;\n    Array.prototype.forEach.call(monthsEl.querySelectorAll(\"button\"),function(b){ b.setAttribute(\"aria-selected\", b.id===\"tab-\"+k); });\n    var total=count(m);\n    var weeks=Object.keys(m.weeks).map(Number).sort(function(a,b){return a-b;});\n    var finished=weeks.reduce(function(n,w){ return n+m.weeks[w].filter(function(t){return done[k+\"|\"+t];}).length; },0);\n    var sub='';\n    var html='<div class=\"summary\"><h2>'+esc(t.months[m.num-1])+sub+'<\/h2><span>'+(total?t.done(finished,total):'')+'<\/span><\/div>';\n    if(!weeks.length){ html+='<div class=\"empty\">'+t.none+'<\/div>'; }\n    else{\n      html+='<div class=\"weeks\">';\n      weeks.forEach(function(w){\n        var cls=\"week\";\n        if(w>0){\n          if(ord(m)===todayOrd){ if(w===curWeek) cls+=\" current\"; else if(w<curWeek) cls+=\" past\"; }\n          else if(ord(m)<todayOrd) cls+=\" past\";\n        } else if(ord(m)<todayOrd) cls+=\" past\";\n        html+='<div class=\"'+cls+'\"><div class=\"week-head\">'+t.weeks[w]+(cls.indexOf(\"current\")>-1?' <span class=\"pill\">'+t.thisWeek+'<\/span>':'')+'<\/div>';\n        m.weeks[w].forEach(function(t,i){\n          var id=k+\"|\"+t;\n          html+='<label class=\"task'+(done[id]?' is-done':'')+'\"><input type=\"checkbox\" id=\"t-'+k+'-'+w+'-'+i+'\" data-id=\"'+esc(id)+'\"'+(done[id]?' checked':'')+'><p dir=\"auto\">'+esc(t)+'<\/p><\/label>';\n        });\n        html+='<\/div>';\n      });\n      html+='<\/div>';\n    }\n    panel.innerHTML=html;\n    Array.prototype.forEach.call(panel.querySelectorAll(\"input[type=checkbox]\"),function(cb){\n      cb.addEventListener(\"change\",function(){ if(cb.checked) done[cb.dataset.id]=true; else delete done[cb.dataset.id]; save(); show(k); });\n    });\n  }\n\n  render(CONFIG.data||[]);\n  if(CONFIG.sources && CONFIG.sources.length){\n    Promise.all(CONFIG.sources.map(function(src){\n      return fetch(gvizUrl(src),{cache:\"no-store\"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })\n        .then(function(txt){ return monthsFromRows(parseCSV(txt), CONFIG.startYear); });\n    })).then(function(lists){\n      var all=[].concat.apply([],lists);\n      if(!all.length) throw new Error(\"empty\");\n      render(all, shown); note.hidden=true;\n    }).catch(function(){\n      note.textContent=t.stale; note.hidden=false;\n    });\n  }\n})();\n<\/script>\n<\/body>\n<\/html>\n";
 /* ---- قراءة لوح الجانت (مشترك بين المولّد والرزنامة) ---- */
 var MONTH_DEFS = [
   [1,"ינואר",["ינואר","كانون الثاني","يناير"]],
@@ -324,7 +329,7 @@ function mergeMonths(list){
   return out.sort(function(a,b){ return (a.year*12+a.num)-(b.year*12+b.num); });
 }
 function gvizUrl(src){
-  return "https://docs.google.com/spreadsheets/d/"+src.id+"/gviz/tq?tqx=out:csv&headers=1&gid="+encodeURIComponent(src.gid)+"&t="+Date.now();
+  return "https://docs.google.com/spreadsheets/d/"+src.id+"/gviz/tq?tqx=out:csv&headers=1"+(src.gid?"&gid="+encodeURIComponent(src.gid):"")+"&t="+Date.now();
 }
 
 (function(){
@@ -336,21 +341,21 @@ function gvizUrl(src){
       logo:"סמל בית הספר (לא חובה)", noLogo:"ללא סמל", pick:"בחירת תמונה", remove:"הסרה",
       s2:"לוח הגאנט", gTitle:"קישור Google Sheets", gSub:"הלוח מתעדכן אוטומטית כשמשנים את הגיליון",
       xTitle:"קובץ Excel", xSub:"עותק קבוע; אחרי שינוי יוצרים את הקובץ מחדש",
-      links:"קישורים לגיליונות, כל גיליון בשורה נפרדת",
-      linksHint:"פתחו כל גיליון (לשונית) והעתיקו את הקישור משורת הכתובת. הקובץ חייב להיות משותף: \"כל מי שיש לו את הקישור – צפייה\".",
-      xlsx:"קובץ Excel של לוח הגאנט", xlsxHint:"כל הגיליונות בקובץ נקראים אוטומטית.", read:"קריאת הלוח",
+      links:"קישור הטבלה",
+      linksHint:"הקישור שהעתקתם מכפתור «שיתוף». אם הטבלה בכמה גיליונות, הדביקו את קישור כל גיליון משורת הכתובת, כל אחד בשורה.",
+      xlsx:"קובץ Excel של לוח הגאנט", xlsxHint:"כל הגיליונות בקובץ נקראים אוטומטית.", read:"יצירת קישור ללוח",
       s3:"הורדת הלוח ופרסומו", download:"הורדת קובץ הלוח", site:"כתובת האתר שלכם ב-GitHub",
       siteHint:"מספיק להזין פעם אחת; הכתובת נשמרת במכשיר זה.", link:"הקישור ללוח של בית הספר:", copy:"העתקת הקישור",
       how1:"הורידו את קובץ הלוח.", how2:"במאגר ב-GitHub לחצו <b>Add file</b> ואז <b>Upload files</b>, גררו את הקובץ ולחצו <b>Commit changes</b>.",
       how3:"לאחר כדקה הקישור פעיל. שלחו אותו לצוות בית הספר.",
-      preview:"תצוגה מקדימה של הלוח", previewEmpty:"לחצו על \"קריאת הלוח\" כדי לראות כאן תצוגה מקדימה.",
-      reading:"קורא את הלוח…", noLink:"לא נמצא קישור תקין ל-Google Sheets. הדביקו את הקישור כפי שהוא מופיע בשורת הכתובת.",
-      linkFail:function(i){return "הקישור מס' "+i+" לא נפתח. ודאו שהקובץ משותף: \"כל מי שיש לו את הקישור – צפייה\".";},
+      preview:"תצוגה מקדימה של הלוח", previewEmpty:"הלוח יופיע כאן אחרי הדבקת קישור הטבלה.",
+      reading:"קורא את הלוח…", noLink:"לא נמצא קישור ל-Google Sheets. העתיקו את קישור הטבלה המלא והדביקו כאן.",
+      linkFail:function(i,n){return (n>1?"קישור מס' "+i+": ":"")+"לא נפתח. בטבלה לחצו «שיתוף» ובחרו «כל מי שיש לו את הקישור – צפייה», ונסו שוב. אם האפשרות אינה מופיעה, החשבון הבית-ספרי חוסם אותה: העתיקו את הטבלה בחשבון Google פרטי.";},
       noFile:"בחרו קודם קובץ Excel.", noXlsx:"לא ניתן לטעון את קורא קובצי ה-Excel. בדקו את החיבור לאינטרנט וטענו את הדף מחדש.",
       noMonths:"לא נמצאה שורה עם שמות החודשים. בלוח צריכה להיות שורת כותרות עם החודשים, למשל: ספטמבר, אוקטובר.",
       readOk:function(m,t){return "הקריאה הושלמה: "+m+" חודשים, "+t+" משימות.";}, readErr:"אירעה שגיאה בקריאת הלוח.",
       fname:function(s){return "שם הקובץ: "+s+".html";}, fnameMissing:"הזינו שם קישור באנגלית בשלב 1.",
-      copied:"הועתק", copyManual:"הקישור מסומן, העתיקו אותו ידנית"},
+      copied:"הועתק", copyManual:"הקישור מסומן, העתיקו אותו ידנית", a1:"מעתיקים את הטבלה וממלאים", aCopy:"📋 העתקת הטבלה לחשבון שלכם", aPc:"הכי נוח במחשב. נדרש חשבון Google.", a11:"לחצו על הכפתור ואז <b>«יצירת עותק»</b>. העותק בחשבון שלכם, ואיש אינו רואה אותו עד שתשתפו.", aAlt:"או הורידו את הטבלה כקובץ, העלו ל-Google Drive, פתחו ובחרו «קובץ» ← «שמירה כגיליון Google Sheets»:", aFile:"הורדת הקובץ", a12:"כתבו את משימות בית הספר בתאים. משימות ההערכה שבטבלה הן הצעה: השאירו או שנו אותן.", a13:"בטבלה לחצו <b>שיתוף</b>, תחת «גישה כללית» בחרו <b>כל מי שיש לו את הקישור</b> ו<b>צפייה</b>, ואז <b>העתקת הקישור</b>.", aPriv:"הטבלה והלוח פתוחים לכל מי שיש לו את הקישור: אל תכתבו שמות תלמידים או מידע אישי.", b3:"מדביקים את הקישור ומקבלים לוח", rTitle:"✅ הלוח של בית הספר מוכן. שלחו את הקישור לצוות:", rWa:"שליחה ב-WhatsApp", rOpen:"פתיחת הלוח", rKeep:"שמרו את הקישור. כל שינוי בטבלה מופיע בלוח לבד. אל תמחקו את הטבלה ואל תפסיקו את השיתוף.", waText:"לוח המשימות של הצוות – ", adv:"אפשרויות מתקדמות: קובץ Excel, סמל בית הספר, פרסום באתר שלכם", advHint:"לא נדרש לרוב בתי הספר. מכאן מורידים את הלוח כקובץ עצמאי ומפרסמים אותו בעצמכם.", noSchool:"כתבו את שם בית הספר בשלב 2.", isTpl:"זה הקישור לתבנית המקורית ולא לעותק שלכם. לחצו «העתקת הטבלה» בשלב 1 והדביקו את קישור העותק.", noTasks:"הטבלה נקראה אבל אין בה משימות. כתבו לפחות משימה אחת ונסו שוב."},
     ar:{dir:"rtl", brand:"ومضات ذكية", by:"إعداد المرشدة: <b>منى مصطفى</b>", tag:"منصة تفاعلية لإنشاء رزنامة طاقم المدرسة",
       s1:"بيانات المدرسة", school:"اسم المدرسة", schoolPh:"مثال: مدرسة الأمل الإعدادية", schoolHint:"يظهر في عنوان الرزنامة.", year:"العام الدراسي",
       slug:"اسم الرابط (بالإنجليزية)", slugHint:"أحرف إنجليزية صغيرة وأرقام وشرطة فقط، مثل: my-school",
@@ -358,21 +363,21 @@ function gvizUrl(src){
       logo:"شعار المدرسة (اختياري)", noLogo:"بدون شعار", pick:"اختيار صورة", remove:"إزالة",
       s2:"لوح الجانت", gTitle:"رابط Google Sheets", gSub:"الرزنامة تتحدّث تلقائيًا عند تعديل الجدول",
       xTitle:"ملف Excel", xSub:"نسخة ثابتة؛ بعد أي تعديل يُنشأ الملف من جديد",
-      links:"روابط أوراق الجدول، كل ورقة في سطر",
-      linksHint:"افتحوا كل ورقة (تبويب) وانسخوا رابطها من شريط العنوان. يجب أن يكون الملف مشاركًا: \"كل من لديه الرابط – عرض\".",
-      xlsx:"ملف Excel للوح الجانت", xlsxHint:"تُقرأ كل أوراق الملف تلقائيًا.", read:"قراءة الجدول",
+      links:"رابط الجدول",
+      linksHint:"الرابط الذي نسختموه من زر «مشاركة». إذا كان الجدول في أكثر من ورقة، الصقوا رابط كل ورقة من شريط العنوان، كل واحد في سطر.",
+      xlsx:"ملف Excel للوح الجانت", xlsxHint:"تُقرأ كل أوراق الملف تلقائيًا.", read:"أنشئوا رابط الرزنامة",
       s3:"تنزيل الرزنامة ونشرها", download:"تنزيل ملف الرزنامة", site:"عنوان موقعكم على GitHub",
       siteHint:"يكفي إدخاله مرة واحدة، ويُحفظ على هذا الجهاز.", link:"رابط رزنامة هذه المدرسة:", copy:"نسخ الرابط",
       how1:"نزّلوا ملف الرزنامة.", how2:"في مستودع GitHub اضغطوا <b>Add file</b> ثم <b>Upload files</b>، واسحبوا الملف، ثم <b>Commit changes</b>.",
       how3:"بعد دقيقة يعمل الرابط. أرسلوه لطاقم المدرسة.",
-      preview:"معاينة الرزنامة", previewEmpty:"اضغطوا \"قراءة الجدول\" لتظهر المعاينة هنا.",
-      reading:"جارٍ القراءة…", noLink:"لم يُعثر على رابط Google Sheets صالح. الصقوا الرابط كما يظهر في شريط العنوان.",
-      linkFail:function(i){return "الرابط رقم "+i+" لم يُفتح. تأكدوا أن الملف مشارك: \"كل من لديه الرابط – عرض\".";},
+      preview:"معاينة الرزنامة", previewEmpty:"ستظهر الرزنامة هنا بعد لصق رابط الجدول.",
+      reading:"جارٍ القراءة…", noLink:"لم يُعثر على رابط Google Sheets. انسخوا رابط الجدول كاملًا والصقوه هنا.",
+      linkFail:function(i,n){return (n>1?"الرابط رقم "+i+": ":"")+"لم يُفتح. في الجدول اضغطوا «مشاركة» واختاروا «أي شخص لديه الرابط – مُشاهد»، ثم حاولوا مجددًا. إذا لم يظهر هذا الخيار، فحسابكم المدرسي يمنعه: انسخوا الجدول بحساب Google شخصي.";},
       noFile:"اختاروا ملف Excel أولًا.", noXlsx:"تعذّر تحميل قارئ ملفات Excel. تحققوا من الاتصال بالإنترنت وأعيدوا تحميل الصفحة.",
       noMonths:"لم يُعثر على صف فيه أسماء الأشهر. يجب أن يكون في الجدول صف عناوين فيه الأشهر، مثل: أيلول، تشرين الأول.",
       readOk:function(m,t){return "تمت القراءة: "+m+" أشهر، "+t+" مهمة.";}, readErr:"حدث خطأ أثناء قراءة الجدول.",
       fname:function(s){return "اسم الملف: "+s+".html";}, fnameMissing:"أدخلوا اسم الرابط بالإنجليزية في الخطوة 1.",
-      copied:"تم النسخ", copyManual:"الرابط محدد، انسخوه يدويًا"},
+      copied:"تم النسخ", copyManual:"الرابط محدد، انسخوه يدويًا", a1:"انسخوا الجدول وعبّئوه", aCopy:"📋 انسخوا الجدول إلى حسابكم", aPc:"الأسهل من الحاسوب. يلزم حساب Google.", a11:"اضغطوا الزر ثم <b>«إنشاء نسخة»</b>. النسخة في حسابكم أنتم، ولا يراها أحد حتى تشاركوها.", aAlt:"أو نزّلوا الجدول كملف وارفعوه إلى Google Drive، وافتحوه ثم اختاروا «ملف» ← «حفظ كجدول بيانات Google»:", aFile:"تنزيل الملف", a12:"اكتبوا مهام المدرسة في الخانات. مهام التقييم الموجودة اقتراح: أبقوها أو عدّلوها.", a13:"في الجدول اضغطوا <b>مشاركة</b>، وتحت «الوصول العام» اختاروا <b>أي شخص لديه الرابط</b> و<b>مُشاهد</b>، ثم <b>نسخ الرابط</b>.", aPriv:"الجدول والرزنامة مفتوحان لكل من معه الرابط: لا تكتبوا أسماء طلاب أو معلومات شخصية.", b3:"الصقوا الرابط واحصلوا على الرزنامة", rTitle:"✅ رزنامة مدرستكم جاهزة. أرسلوا هذا الرابط للطاقم:", rWa:"إرسال بواتساب", rOpen:"فتح الرزنامة", rKeep:"احفظوا الرابط. كل تعديل في الجدول يظهر في الرزنامة وحده. لا تحذفوا الجدول ولا توقفوا مشاركته.", waText:"رزنامة مهام الطاقم – ", adv:"خيارات متقدمة: ملف Excel، شعار المدرسة، نشر على موقعكم", advHint:"غير مطلوبة لمعظم المدارس. من هنا تنزّلون الرزنامة كملف مستقل وتنشرونها بأنفسكم.", noSchool:"اكتبوا اسم المدرسة في الخطوة 2.", isTpl:"هذا رابط القالب الأصلي وليس نسختكم. اضغطوا «انسخوا الجدول» في الخطوة 1، ثم الصقوا رابط نسختكم.", noTasks:"قرأنا الجدول لكنه بدون مهام. اكتبوا مهمة واحدة على الأقل وحاولوا مجددًا."},
     en:{dir:"ltr", brand:"Smart Flashes", by:"Prepared by mentor <b>Muna Mustafa</b>", tag:"An interactive platform for building school staff calendars",
       s1:"School details", school:"School name", schoolPh:"e.g. Hope Middle School", schoolHint:"Shown in the calendar title.", year:"School year",
       slug:"Link name (English)", slugHint:"Lowercase English letters, digits and hyphens only, e.g. my-school",
@@ -380,21 +385,21 @@ function gvizUrl(src){
       logo:"School logo (optional)", noLogo:"No logo", pick:"Choose image", remove:"Remove",
       s2:"Gantt chart", gTitle:"Google Sheets link", gSub:"The calendar updates automatically when the sheet changes",
       xTitle:"Excel file", xSub:"A fixed copy; after any change, create the file again",
-      links:"Sheet links, one tab per line",
-      linksHint:"Open each tab and copy its link from the address bar. The file must be shared as \"Anyone with the link – Viewer\".",
-      xlsx:"Gantt chart Excel file", xlsxHint:"All sheets in the file are read automatically.", read:"Read chart",
+      links:"Sheet link",
+      linksHint:"The link you copied from the Share button. If your chart has several tabs, paste each tab's link from the address bar, one per line.",
+      xlsx:"Gantt chart Excel file", xlsxHint:"All sheets in the file are read automatically.", read:"Create calendar link",
       s3:"Download and publish", download:"Download calendar file", site:"Your GitHub site address",
       siteHint:"Enter it once; it is saved on this device.", link:"This school's calendar link:", copy:"Copy link",
       how1:"Download the calendar file.", how2:"In your GitHub repository click <b>Add file</b>, then <b>Upload files</b>, drag the file in and click <b>Commit changes</b>.",
       how3:"After about a minute the link works. Send it to the school staff.",
-      preview:"Calendar preview", previewEmpty:"Click \"Read chart\" to see a preview here.",
-      reading:"Reading…", noLink:"No valid Google Sheets link found. Paste the link exactly as it appears in the address bar.",
-      linkFail:function(i){return "Link "+i+" could not be opened. Check that the file is shared as \"Anyone with the link – Viewer\".";},
+      preview:"Calendar preview", previewEmpty:"The calendar will appear here after you paste the sheet link.",
+      reading:"Reading…", noLink:"No Google Sheets link found. Copy the full sheet link and paste it here.",
+      linkFail:function(i,n){return (n>1?"Link "+i+": ":"")+"did not open. In the sheet click Share and choose \"Anyone with the link – Viewer\", then try again. If that option is missing, your school account blocks it: copy the sheet with a personal Google account.";},
       noFile:"Choose an Excel file first.", noXlsx:"The Excel reader could not load. Check your internet connection and reload the page.",
       noMonths:"No row with month names was found. The chart needs a header row with the months, e.g. September, October.",
       readOk:function(m,t){return "Done: "+m+" months, "+t+" tasks.";}, readErr:"Something went wrong while reading the chart.",
       fname:function(s){return "File name: "+s+".html";}, fnameMissing:"Enter an English link name in step 1.",
-      copied:"Copied", copyManual:"Link selected; copy it manually"}
+      copied:"Copied", copyManual:"Link selected; copy it manually", a1:"Copy the sheet and fill it in", aCopy:"📋 Copy the sheet to your account", aPc:"Easiest on a computer. Needs a Google account.", a11:"Click the button, then <b>Make a copy</b>. The copy is in your own account, and nobody sees it until you share it.", aAlt:"Or download the sheet as a file, upload it to Google Drive, open it and choose File → Save as Google Sheets:", aFile:"Download file", a12:"Type your school's tasks in the cells. The assessment tasks already there are suggestions: keep or change them. (The sheet is in Arabic.)", a13:"In the sheet click <b>Share</b>, under General access choose <b>Anyone with the link</b> and <b>Viewer</b>, then <b>Copy link</b>.", aPriv:"The sheet and calendar are open to anyone with the link: don't include student names or personal details.", b3:"Paste the link and get your calendar", rTitle:"✅ Your school's calendar is ready. Send this link to staff:", rWa:"Send on WhatsApp", rOpen:"Open calendar", rKeep:"Save the link. Changes in the sheet appear in the calendar by themselves. Don't delete the sheet or stop sharing it.", waText:"Staff task calendar – ", adv:"Advanced: Excel file, school logo, publish on your own site", advHint:"Most schools do not need this. Download the calendar as a standalone file and publish it yourself.", noSchool:"Enter the school name in step 2.", isTpl:"This is the original template, not your copy. Click \"Copy the sheet\" in step 1, then paste your copy's link.", noTasks:"The sheet was read but has no tasks. Add at least one task and try again."}
   };
   var MONTH_NAMES = {
     he:["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"],
@@ -403,11 +408,16 @@ function gvizUrl(src){
   };
 
   var $=function(id){ return document.getElementById(id); };
+  var CAL_URL="https://smartflashes-muna.com/cal/";
+  var TPL_IDS={ar:"1hDoV7MR-TEG-GvTQiE1JQHi_eYWUzU88dOXP2OQmPHc",he:"1LDiVnKPlnTaulbV7ykUpmpNTlr0oH9oGGAA0_F-XVVY",ar0:"1NUQfdWz5nIo1VwqxRwjePldznjneotfdyc_8jYkUB38",he0:"16VYJWdXt_pleCtgLLYdkLSoqyvgIKPdiHpE-AcAN3S8"};
+  var source="google", langPicked=false;
+  (function(){ var d=new Date(), y=d.getMonth()>=6?d.getFullYear():d.getFullYear()-1;
+    for(var i=y-1;i<=y+2;i++){ var o=document.createElement("option"); o.value=i; o.textContent=i+"-"+(i+1); if(i===y) o.selected=true; $("year").appendChild(o); } })();
   var lang="he", logoData="", months=[], sources=[], built="", status=null;
   function L(){ return UI[lang]; }
 
   function escHtml(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
-  function mode(){ return $("modeExcel").checked ? "excel" : "google"; }
+  function mode(){ return source; }
   function slug(){ return $("slug").value.trim().toLowerCase().replace(/\s+/g,"-").replace(/[^a-z0-9-]/g,""); }
   function setStatus(key,args,cls){ status=key?{key:key,args:args||[],cls:cls||""}:null; drawStatus(); }
   function drawStatus(){
@@ -420,6 +430,9 @@ function gvizUrl(src){
     lang=UI[l]?l:"he";
     document.documentElement.lang=lang; document.documentElement.dir=L().dir; document.title=L().brand;
     $("school").placeholder=L().schoolPh;
+    $("tplLink").href="https://docs.google.com/spreadsheets/d/"+(TPL_IDS[lang]||TPL_IDS.ar)+"/copy";
+    $("tplFile").href="https://smartflashes-muna.com/files/calendar-template-"+(lang==="he"?"he":"ar")+".xlsx";
+    if(!langPicked && $("calLang").value!==lang){ $("calLang").value=lang; if(months.length) build(); }
     Array.prototype.forEach.call(document.querySelectorAll("[data-t]"),function(el){ el.textContent=L()[el.getAttribute("data-t")]; });
     Array.prototype.forEach.call(document.querySelectorAll("[data-h]"),function(el){ el.innerHTML=L()[el.getAttribute("data-h")]; });
     Array.prototype.forEach.call(document.querySelectorAll(".langs button"),function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lang")===lang); });
@@ -430,9 +443,6 @@ function gvizUrl(src){
   Array.prototype.forEach.call(document.querySelectorAll(".langs button"),function(b){
     b.addEventListener("click",function(){ applyLang(b.getAttribute("data-lang")); });
   });
-
-  function syncMode(){ $("googleBox").hidden = mode()!=="google"; $("excelBox").hidden = mode()!=="excel"; }
-  $("modeGoogle").addEventListener("change",syncMode); $("modeExcel").addEventListener("change",syncMode);
 
   $("logo").addEventListener("change",function(){
     var f=this.files[0]; if(!f) return;
@@ -457,7 +467,7 @@ function gvizUrl(src){
     var out=[], seen={};
     text.split(/\s+/).forEach(function(l){
       var m=l.match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/); if(!m) return;
-      var g=(l.match(/[?#&]gid=(\d+)/)||[])[1]||"0";
+      var g=(l.match(/[?#&]gid=(\d+)/)||[])[1]||"";
       var k=m[1]+":"+g; if(seen[k]) return; seen[k]=1; out.push({id:m[1],gid:g});
     });
     return out;
@@ -477,11 +487,12 @@ function gvizUrl(src){
     var job;
     if(mode()==="google"){
       sources=parseLinks($("links").value);
-      if(!sources.length){ $("read").disabled=false; setStatus("noLink",[],"bad"); return; }
+      var stop=!$("school").value.trim()?"noSchool":!sources.length?"noLink":sources.some(function(x){ return Object.keys(TPL_IDS).some(function(k){ return TPL_IDS[k]===x.id; }); })?"isTpl":"";
+      if(stop){ $("read").disabled=false; months=[]; built=""; drawChips(); updateOut(); setStatus(stop,[],"bad"); if(stop==="noSchool") $("school").focus(); return; }
       job=Promise.all(sources.map(function(src,i){
         return fetch(gvizUrl(src),{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.text(); })
           .then(function(t){ if(/^\s*<!DOCTYPE|<html/i.test(t)) throw 0; return monthsFromRows(parseCSV(t),startYear); })
-          .catch(function(){ var e=new Error("link"); e.key="linkFail"; e.args=[i+1]; throw e; });
+          .catch(function(){ var e=new Error("link"); e.key="linkFail"; e.args=[i+1,sources.length]; throw e; });
       }));
     } else {
       var f=$("xlsx").files[0];
@@ -497,12 +508,19 @@ function gvizUrl(src){
       months=mergeMonths([].concat.apply([],lists));
       drawChips();
       if(!months.length){ setStatus("noMonths",[],"bad"); built=""; updateOut(); return; }
+      if(!total()){ setStatus("noTasks",[],"bad"); built=""; updateOut(); return; }
       setStatus("readOk",[months.length,total()],"ok");
       build();
     }).catch(function(e){ months=[]; drawChips(); setStatus(e&&e.key||"readErr",e&&e.args||[],"bad"); built=""; updateOut(); })
       .then(function(){ $("read").disabled=false; });
   }
-  $("read").addEventListener("click",read);
+  $("read").addEventListener("click",function(){ source="google"; read(); });
+  $("xlsx").addEventListener("change",function(){ if(this.files[0]){ source="excel"; read(); } });
+  $("calLang").addEventListener("change",function(){ langPicked=true; });
+  function b64(t){ return btoa(unescape(encodeURIComponent(t))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
+  function easyUrl(){
+    return CAL_URL+"?s="+sources.map(function(x){ return x.id+(x.gid?"."+x.gid:""); }).join(",")+"&y="+$("year").value+"&l="+$("calLang").value+"&n="+b64($("school").value.trim());
+  }
 
   function hebYear(n){
     var L2=[[300,"ש"],[200,"ר"],[100,"ק"],[90,"צ"],[80,"פ"],[70,"ע"],[60,"ס"],[50,"נ"],[40,"מ"],[30,"ל"],[20,"כ"],[10,"י"],[9,"ט"],[8,"ח"],[7,"ז"],[6,"ו"],[5,"ה"],[4,"ד"],[3,"ג"],[2,"ב"],[1,"א"]];
@@ -533,7 +551,10 @@ function gvizUrl(src){
   }
 
   function updateOut(){
-    var s=slug();
+    var s=slug(), ok=!!built && source==="google" && sources.length>0 && !!$("school").value.trim();
+    $("ready").hidden=!ok;
+    if(ok){ var u=easyUrl(); if($("easyLink").textContent!==u) $("easyCopied").textContent=""; $("easyLink").textContent=u; $("easyOpen").href=u;
+      $("easyWa").href="https://wa.me/?text="+encodeURIComponent(L().waText+$("school").value.trim()+"\n"+u); }
     $("download").disabled=!built||!s;
     $("fname").textContent= s ? L().fname(s) : L().fnameMissing;
     var f=$("frame");
@@ -561,17 +582,19 @@ function gvizUrl(src){
     var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=slug()+".html";
     document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1000);
   });
-  $("copy").addEventListener("click",function(){
-    var t=$("finalLink").textContent;
-    var p=navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject();
-    p.then(function(){ $("copied").textContent=L().copied; }).catch(function(){
-      var r=document.createRange(); r.selectNodeContents($("finalLink")); var sel=getSelection(); sel.removeAllRanges(); sel.addRange(r);
-      $("copied").textContent=L().copyManual;
+  function copyFrom(el,out){
+    var p=navigator.clipboard ? navigator.clipboard.writeText($(el).textContent) : Promise.reject();
+    p.then(function(){ $(out).textContent=L().copied; }).catch(function(){
+      var r=document.createRange(); r.selectNodeContents($(el)); var sel=getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      $(out).textContent=L().copyManual;
     });
-  });
+  }
+  $("copy").addEventListener("click",function(){ copyFrom("finalLink","copied"); });
+  $("easyCopy").addEventListener("click",function(){ copyFrom("easyLink","easyCopied"); });
 
-  var saved="he"; try{ saved=localStorage.getItem("sparks-lang")||"he"; }catch(e){}
-  syncMode(); applyLang(saved); updateOut();
+  var asked=new URLSearchParams(location.search).get("lang"), saved=(navigator.language||"").slice(0,2)==="ar"?"ar":"he"; try{ saved=localStorage.getItem("sparks-lang")||saved; }catch(e){}
+  if(UI[asked]) saved=asked;
+  applyLang(saved); updateOut();
 })();
 </script>
 <script>/* © 2026 منى مصطفى (Muna Mustafa) · ومضات ذكية · جميع الحقوق محفوظة · All rights reserved */
