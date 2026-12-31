@@ -121,7 +121,7 @@ html[dir="ltr"] textarea,html[dir="ltr"] .ltr{text-align:left}
         <div class="row">
           <div class="field">
             <label for="school" data-t="school"></label>
-            <input type="text" id="school" value="חטיבת הביניים אלבוכארי">
+            <input type="text" id="school" value="" autocomplete="off">
             <span class="hint" data-t="schoolHint"></span>
           </div>
           <div class="field">
@@ -137,7 +137,7 @@ html[dir="ltr"] textarea,html[dir="ltr"] .ltr{text-align:left}
         <div class="row">
           <div class="field">
             <label for="slug" data-t="slug"></label>
-            <input type="text" id="slug" class="ltr" dir="ltr" value="bukhari" autocomplete="off" spellcheck="false">
+            <input type="text" id="slug" class="ltr" dir="ltr" value="" placeholder="my-school" autocomplete="off" spellcheck="false">
             <span class="hint" data-t="slugHint"></span>
           </div>
           <div class="field">
@@ -171,8 +171,7 @@ html[dir="ltr"] textarea,html[dir="ltr"] .ltr{text-align:left}
         </div>
         <div class="field" id="googleBox">
           <label for="links" data-t="links"></label>
-          <textarea id="links" dir="ltr" spellcheck="false">https://docs.google.com/spreadsheets/d/1D7RqmvszlAiXMCsZKegdngx5mLC3AOvBm-THJSKTGnI/edit?gid=0
-https://docs.google.com/spreadsheets/d/1D7RqmvszlAiXMCsZKegdngx5mLC3AOvBm-THJSKTGnI/edit?gid=455453595</textarea>
+          <textarea id="links" dir="ltr" spellcheck="false" placeholder="https://docs.google.com/spreadsheets/d/.../edit?gid=0"></textarea>
           <span class="hint" data-t="linksHint"></span>
         </div>
         <div class="field" id="excelBox" hidden>
@@ -195,7 +194,7 @@ https://docs.google.com/spreadsheets/d/1D7RqmvszlAiXMCsZKegdngx5mLC3AOvBm-THJSKT
         </div>
         <div class="field">
           <label for="site" data-t="site"></label>
-          <input type="url" id="site" class="ltr" dir="ltr" placeholder="https://bukhari-school.github.io/calendar/">
+          <input type="url" id="site" class="ltr" dir="ltr" placeholder="https://my-school.github.io/calendar/">
           <span class="hint" data-t="siteHint"></span>
         </div>
         <div class="result" id="result" hidden>
@@ -331,8 +330,8 @@ function gvizUrl(src){
 (function(){
   var UI = {
     he:{dir:"rtl", brand:"הבזקים חכמים", by:"הכינה המדריכה: <b>מונא מוסטפא</b>", tag:"פלטפורמה אינטראקטיבית ליצירת לוח עבודה לצוות בית הספר",
-      s1:"פרטי בית הספר", school:"שם בית הספר", schoolHint:"יופיע בכותרת הלוח.", year:"שנת הלימודים",
-      slug:"שם הקישור (באנגלית)", slugHint:"אותיות אנגליות קטנות, ספרות ומקף בלבד, למשל: bukhari",
+      s1:"פרטי בית הספר", school:"שם בית הספר", schoolPh:"לדוגמה: חטיבת הביניים אלאמל", schoolHint:"יופיע בכותרת הלוח.", year:"שנת הלימודים",
+      slug:"שם הקישור (באנגלית)", slugHint:"אותיות אנגליות קטנות, ספרות ומקף בלבד, למשל: my-school",
       calLang:"שפת הלוח", calLangHint:"השפה שבה הצוות יראה את הלוח.",
       logo:"סמל בית הספר (לא חובה)", noLogo:"ללא סמל", pick:"בחירת תמונה", remove:"הסרה",
       s2:"לוח הגאנט", gTitle:"קישור Google Sheets", gSub:"הלוח מתעדכן אוטומטית כשמשנים את הגיליון",
@@ -353,8 +352,8 @@ function gvizUrl(src){
       fname:function(s){return "שם הקובץ: "+s+".html";}, fnameMissing:"הזינו שם קישור באנגלית בשלב 1.",
       copied:"הועתק", copyManual:"הקישור מסומן, העתיקו אותו ידנית"},
     ar:{dir:"rtl", brand:"ومضات ذكية", by:"إعداد المرشدة: <b>منى مصطفى</b>", tag:"منصة تفاعلية لإنشاء رزنامة طاقم المدرسة",
-      s1:"بيانات المدرسة", school:"اسم المدرسة", schoolHint:"يظهر في عنوان الرزنامة.", year:"العام الدراسي",
-      slug:"اسم الرابط (بالإنجليزية)", slugHint:"أحرف إنجليزية صغيرة وأرقام وشرطة فقط، مثل: bukhari",
+      s1:"بيانات المدرسة", school:"اسم المدرسة", schoolPh:"مثال: مدرسة الأمل الإعدادية", schoolHint:"يظهر في عنوان الرزنامة.", year:"العام الدراسي",
+      slug:"اسم الرابط (بالإنجليزية)", slugHint:"أحرف إنجليزية صغيرة وأرقام وشرطة فقط، مثل: my-school",
       calLang:"لغة الرزنامة", calLangHint:"اللغة التي سيرى بها الطاقم الرزنامة.",
       logo:"شعار المدرسة (اختياري)", noLogo:"بدون شعار", pick:"اختيار صورة", remove:"إزالة",
       s2:"لوح الجانت", gTitle:"رابط Google Sheets", gSub:"الرزنامة تتحدّث تلقائيًا عند تعديل الجدول",
@@ -375,8 +374,8 @@ function gvizUrl(src){
       fname:function(s){return "اسم الملف: "+s+".html";}, fnameMissing:"أدخلوا اسم الرابط بالإنجليزية في الخطوة 1.",
       copied:"تم النسخ", copyManual:"الرابط محدد، انسخوه يدويًا"},
     en:{dir:"ltr", brand:"Smart Flashes", by:"Prepared by mentor <b>Muna Mustafa</b>", tag:"An interactive platform for building school staff calendars",
-      s1:"School details", school:"School name", schoolHint:"Shown in the calendar title.", year:"School year",
-      slug:"Link name (English)", slugHint:"Lowercase English letters, digits and hyphens only, e.g. bukhari",
+      s1:"School details", school:"School name", schoolPh:"e.g. Hope Middle School", schoolHint:"Shown in the calendar title.", year:"School year",
+      slug:"Link name (English)", slugHint:"Lowercase English letters, digits and hyphens only, e.g. my-school",
       calLang:"Calendar language", calLangHint:"The language staff will see the calendar in.",
       logo:"School logo (optional)", noLogo:"No logo", pick:"Choose image", remove:"Remove",
       s2:"Gantt chart", gTitle:"Google Sheets link", gSub:"The calendar updates automatically when the sheet changes",
@@ -420,6 +419,7 @@ function gvizUrl(src){
   function applyLang(l){
     lang=UI[l]?l:"he";
     document.documentElement.lang=lang; document.documentElement.dir=L().dir; document.title=L().brand;
+    $("school").placeholder=L().schoolPh;
     Array.prototype.forEach.call(document.querySelectorAll("[data-t]"),function(el){ el.textContent=L()[el.getAttribute("data-t")]; });
     Array.prototype.forEach.call(document.querySelectorAll("[data-h]"),function(el){ el.innerHTML=L()[el.getAttribute("data-h")]; });
     Array.prototype.forEach.call(document.querySelectorAll(".langs button"),function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lang")===lang); });
@@ -571,7 +571,7 @@ function gvizUrl(src){
   });
 
   var saved="he"; try{ saved=localStorage.getItem("sparks-lang")||"he"; }catch(e){}
-  syncMode(); applyLang(saved); read();
+  syncMode(); applyLang(saved); updateOut();
 })();
 </script>
 <script>/* © 2026 منى مصطفى (Muna Mustafa) · ومضات ذكية · جميع الحقوق محفوظة · All rights reserved */
